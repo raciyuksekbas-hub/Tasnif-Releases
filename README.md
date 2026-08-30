@@ -88,7 +88,6 @@ Bazı taranmış veya bozuk belgelerde içerik okunamayabilir. Tasnif, güvenili
 
 > **Windows kullanıcıları v0.7.2 kullanmalıdır.** v0.7.0 ve v0.7.1 Windows paketlerinde uygulama açılmıyordu; ayrıca v0.7.1 kurulumu bazı bilgisayarlarda hiç tamamlanmıyordu. v0.7.2 her ikisini de giderir.
 
-
 Bu sürüm, Tasnif'in **belge içeriğinden dosya kimliği çıkarma** yeteneğini ve **yerel OCR**'ı belirgin biçimde güçlendirir.
 
 **v0.7.0 ile gelen başlıca değişiklikler:**
@@ -115,19 +114,28 @@ Dosya bütünlüğünü doğrulamak isteyenler için: [**SHA256SUMS.txt**](https
 
 ---
 
-## 🙏 Küçük bir ricam
+## Meslektaşlarımdan Bir Ricam Var
 
-Tasnif’i ücretsiz olarak meslektaşlarımın kullanımına açıyorum. Karşılığında kişisel bir ricam var:
+Kıymetli meslektaşlarım,
 
-**Rahmetli anneannem Cemile Salman için, herkes kendi inancı ve gönlünce bir dua eder veya güzel bir dilekte bulunursa çok sevinirim.**
+Ben yazılımcı değilim. Yalnızca yapay zekâ kullanmayı seven; vibe coding (sezgisel yazılım/yazılımsama) yöntemiyle, yani geliştiricilerin tek tek kod satırları yazmak yerine kendi anadillerinde ne yapmak istediklerini yapay zekâya anlatarak yazılım geliştirdiği yeni nesil yaklaşımdan yararlanıp kendimin ve meslektaşlarımın işine yarayacak araçlar üretmeye çalışan bir hukukçuyum.
 
-Her inanca ve dünya görüşüne saygıyla; iyi niyetiniz benim için yeterli.
+Bu nedenle Tasnif'in hataları, eksikleri veya geliştirilmesi gereken yönleri olabilir. Uygulamayı kullandıkça karşılaştığınız sorunları, dileklerinizi, önerilerinizi ve eleştirilerinizi benimle paylaşırsanız, Tasnif'i birlikte daha iyi bir hale getirebiliriz.
+
+Uygulamayı sizlere ücretsiz olarak sunuyorum. Bunun karşılığında tek beklentim; beni yetiştiren müteveffa anneannem Cemile Salman’ın aziz ruhu ve hatırası için, kendi inancınız çerçevesinde bir dua etmenizdir.
+
+Sevgiler,  
+Raci
+
+---
+
+## Uygulamanın Temel Prensiplerinden Bir Tanesi
+
+**Geliştirdiğim uygulamalar yerel olarak çalışan masaüstü uygulamalarıdır. Kullanım verileri, telemetri, analitik veriler, belge içerikleri veya diğer kullanıcı verileri bana ya da üçüncü kişilere gönderilmez; merkezi olarak toplanmaz, saklanmaz veya işlenmez. Uygulamaların temel işlevleri ve veri işleme süreçleri kullanıcının kendi cihazında gerçekleşir.**
 
 ---
 
 ## 💬 Geri bildirim
-
-Tasnif hâlâ beta aşamasında. Özellikle gerçek kullanım sırasında karşılaştığınız hatalar, yanlış klasör önerileri veya gereksiz kullanıcı müdahalesi isteyen durumlar çok değerli.
 
 📧 **raci@yuksekbas.av.tr**
 
