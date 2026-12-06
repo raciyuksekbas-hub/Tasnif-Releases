@@ -7,7 +7,7 @@
 **UYAP’tan indirdiğiniz belgeleri tek tek klasörlemekle uğraşmayın.**  
 Tasnif; mahkeme/kurum, dosya numarası, belge türü ve dava dosyası ilişkisini bilgisayarınızda analiz eder, doğru klasörü önerir ve **yalnız siz onaylarsanız** düzenler.
 
-![Version](https://img.shields.io/badge/version-v0.7.2%20Beta-555?style=flat-square)
+![Dağıtım](https://img.shields.io/badge/dağıtım-geçici%20olarak%20durduruldu-b60205?style=flat-square)
 ![macOS](https://img.shields.io/badge/macOS-Apple%20Silicon-000?style=flat-square&logo=apple&logoColor=white)
 ![Windows](https://img.shields.io/badge/Windows-x64-0078D4?style=flat-square&logo=windows&logoColor=white)
 ![Local](https://img.shields.io/badge/çalışma-yerel-success?style=flat-square)
@@ -16,14 +16,29 @@ Tasnif; mahkeme/kurum, dosya numarası, belge türü ve dava dosyası ilişkisin
 
 ---
 
-## ⬇️ İndir
+## ⚠️ Dağıtım geçici olarak durduruldu
 
-| 🪟 Windows | 🍎 macOS |
-|---|---|
-| **Windows x64** | **Apple Silicon (M1/M2/M3/M4 ve sonrası)** |
-| [**Tasnif v0.7.2 Beta — Windows'u İndir**](https://github.com/raciyuksekbas-hub/Tasnif-Releases/releases/download/v0.7.2/Tasnif.Setup.0.7.2.exe) | [**Tasnif v0.7.2 Beta — macOS'u İndir**](https://github.com/raciyuksekbas-hub/Tasnif-Releases/releases/download/v0.7.2/Tasnif-0.7.2-arm64.dmg) |
+**Tasnif'in tüm sürümlerinin indirilmesi geçici olarak durdurulmuştur.**
 
-> **Beta sürümüdür.** Önemli belgelerde işlem öncesinde Tasnif’in önerdiği hedefi kontrol etmenizi rica ederim.
+Bağımsız bir kod incelemesinde, bazı belgelerin yanlış dava klasörüne önerilmesine yol açabilecek kritik sınıflandırma hataları ve yerel kayıt dosyalarıyla ilgili bir gizlilik riski tespit edildi. Düzeltmeler tamamlanıp doğrulanana kadar indirme sunulmayacaktır. **Düzeltilmiş bir sürüm henüz yayımlanmamıştır;** yayımlandığında bu sayfada duyurulacaktır.
+
+### Yerel kayıt dosyaları hakkında
+
+Tasnif'in bazı sürümleri bilgisayarınızda, yalnız yerel olarak, belge dosya yollarını ve dosya adlarını içerebilen kayıt dosyaları oluşturdu:
+
+- **Tüm sürümler:** `error.log` (beklenmeyen hata kayıtları; hata ayrıntısında dosya yolu bulunabilir)
+- **Yalnız v0.9.1-beta.1:** ek olarak `approval-trace.log` ve `diagnostics-local` klasörü
+
+İncelenen kaynak kodda bu kayıtları bilgisayarınızdan dışarı gönderen bir işlev bulunmadı ve üçüncü kişilere aktarıldığına dair bir bulgu tespit edilmedi. Bu, dosyaların hiçbir şekilde kopyalanmadığının kesin kanıtı değildir; örneğin kullandığınız yedekleme veya eşitleme araçları bu klasörü kopyalamış olabilir.
+
+### Mevcut kullanıcılar için öneri
+
+1. Önemli belgelerde Tasnif'in önerdiği hedef klasörü işlemden önce mutlaka kendiniz kontrol edin ya da kullanmayı geçici olarak bırakın.
+2. Kayıtları silmek isterseniz önce Tasnif'i kapatın, ardından şu klasörü açın:
+   - macOS: Finder'da **Git → Klasöre Git** (⇧⌘G) ile `~/Library/Application Support/Tasnif`
+   - Windows: Dosya Gezgini adres çubuğuna `%APPDATA%\Tasnif`
+3. Bu klasörde **yalnız** şu öğeleri silin: `error.log`, `approval-trace.log`, `diagnostics-local` klasörü.
+   Diğer dosyalara (ör. `matters.json`, `matter-targets.json`, `operation-history.jsonl`) **dokunmayın**; bunlar dava eşleştirmeleriniz ve işlem geçmişinizdir.
 
 ---
 
@@ -83,34 +98,6 @@ Tasnif’in özellikle hukuk pratiği için tasarlanmasının temel nedenlerinde
 Bazı taranmış veya bozuk belgelerde içerik okunamayabilir. Tasnif, güvenilir biçimde karar veremediği durumlarda otomatik varsayım yapmak yerine kullanıcı kontrolünü tercih eder.
 
 ---
-
-## 🧪 v0.7.2 Beta
-
-> **Windows kullanıcıları v0.7.2 kullanmalıdır.** v0.7.0 ve v0.7.1 Windows paketlerinde uygulama açılmıyordu; ayrıca v0.7.1 kurulumu bazı bilgisayarlarda hiç tamamlanmıyordu. v0.7.2 her ikisini de giderir.
-
-Bu sürüm, Tasnif'in **belge içeriğinden dosya kimliği çıkarma** yeteneğini ve **yerel OCR**'ı belirgin biçimde güçlendirir.
-
-**v0.7.0 ile gelen başlıca değişiklikler:**
-- Mahkeme/kurum, dosya numarası, taraflar, belge türü ve tarih belgenin **içeriğinden** çok daha güvenilir çıkarılır.
-- **Farklı açık esas numaraları ayrı dosyalardır** (ör. 2019/1454, 2022/987, 2024/321) ve ayrı klasörlerde tutulur; aynı taraf adı bunları birleştirmez.
-- **Taranmış (yalnız görüntü) PDF** sayfaları cihazınızda OCR'dan geçirilir; **TIF/TIFF ve JPG/JPEG** belgeler yerel OCR ile okunur. Türkçe model uygulamayla birlikte gelir, **internet gerekmez**.
-- `evrak_*` gibi anlamsız UYAP adlarında, içerikten güvenilir tür/tarih bulunduğunda **anlamlı dosya adı** önerilir.
-- Belirsiz belgeler yanlış yönlendirilmek yerine **incelemeye** bırakılır; okunamayanlar **İşlenemedi** olarak işaretlenir.
-- 950 belgelik kabul testi: **920 otomatik · 20 inceleme · 10 işlenemedi · 0 yanlış yönlendirme.**
-
-### macOS
-- Apple Silicon / arm64 içindir.
-- Intel Mac sürümü bu pakete dahil değildir.
-- Paket Apple Developer ID ile imzalanmış/notarize edilmiş **değildir** (ücretsiz dağıtım). İlk açılışta macOS Gatekeeper “geliştirici doğrulanamadı” uyarısı görülebilir — bu normaldir.
-- DMG’yi açıp `Tasnif.app` dosyasını **Uygulamalar** klasörüne sürükleyin.
-- İlk açılışta uygulamaya **sağ tık → Aç** deyip bir kez onaylayın.
-
-### Windows
-- Windows x64 içindir.
-- Kurulum paketi henüz code-signed değildir. Microsoft SmartScreen uyarısı görülebilir.
-- Uyarı halinde **Ek bilgi → Yine de çalıştır** seçeneği kullanılabilir.
-
-Dosya bütünlüğünü doğrulamak isteyenler için: [**SHA256SUMS.txt**](https://github.com/raciyuksekbas-hub/Tasnif-Releases/releases/download/v0.7.2/SHA256SUMS.txt)
 
 ---
 
